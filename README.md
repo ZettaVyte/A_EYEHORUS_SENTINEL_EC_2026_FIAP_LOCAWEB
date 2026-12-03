@@ -13,7 +13,7 @@ Através da combinação de engenharia de dados, modelos matemáticos e Intelig�
 * **Previsão de Demanda (Macro):** Estima o volume futuro de incidentes no curto e médio prazo (D+1 e D+7) cruzando o histórico com a "pressão operacional" das equipes e calendário de feriados.
 * **Guardião de OLA (Micro):** Analisa a abertura de cada novo chamado crítico (P2 e P3) e detecta com **79% de precisão (Recall)** o risco de estouro de prazo.
 * **Análise de Causa Raiz (Clusterização):** Isola os ofensores crônicos da operação (ex: *Team05* focado na *cat76*; *Team11* com tempo de fila de 175 horas).
-* **War Room Guiado por IA:** Integração com LLM (Llama-3.1) para leitura do contexto dos incidentes críticos e geração de recomendações de mitigação para os Analistas de Suporte.
+* **War Room Guiado por IA:** Integração com LLM (gpt-oss-120b) para leitura do contexto dos incidentes críticos e geração de recomendações de mitigação para os Analistas de Suporte.
 
 ---
 
@@ -47,7 +47,7 @@ O projeto está dividido em duas frentes: **Notebooks** (onde a exploração e d
 │   ├── config.py                       # Gestão de credenciais (Oracle e Groq)
 │   ├── 01_etl_nuvem.py                 # Ingestão, limpeza e carga da base original no ADB
 │   ├── 02_motor_preditivo.py           # ML Pipeline: Lags, XGBoost (D+1/D+7/OLA) e K-Means
-│   └── 03_war_room_llm.py              # LLM Pipeline: Consulta ao Llama-3.1 e upload final
+│   └── 03_war_room_llm.py              # LLM Pipeline: Consulta ao gpt-oss-120b e upload final
 │
 ├── .env.example                        # Exemplo do arquivo de variáveis de ambiente
 ├── requirements.txt                    # Dependências do projeto
